@@ -1,6 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <windows.h>
+void gotoXY(int x , int y ){
+	COORD toado;
+	toado.X = x;
+	toado.Y = y;
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE),toado);
+}
 void nhapvector(double a[], int n){
 	for (int i = 0 ; i< n ; i++){
 		printf("Phan tu [%d]= ", i+1) ;
@@ -62,7 +69,29 @@ void vectordonvi(double a[], int n){
 double goc(double a[], double b[], int n){
 double cgoc =	tichvohuong(a,b,n)/(dodai(a,n)*dodai(b,n));
 	return acos(cgoc);
-}         
+}     
+void tinhtoan(){
+	system("cls");
+	float a,b;
+	char toantu;
+	printf("Chuc nang tinh toan \n");
+	scanf("%f", &a);
+	scanf("%c", &toantu);
+	scanf("%f",&b);
+	gotoXY(13, 4) ;
+	switch (toantu){
+		case '+' : printf("%g", a+b); break;
+		case '-' : printf("%g", a-b); break;
+		case '*' : printf("%g", a*b); break;
+		case '/' : printf("%g", a/b); break;
+		case '>' : a>b ? printf("Yes") : printf("No"); break;
+		case '=' : a==b ? printf("Yes") : printf("No"); break;
+		case '<' : a<b ? printf("Yes") : printf("No"); break;
+		case '^' : printf("%g", pow(a,b)); break;
+		default : gotoXY(0,1);printf("Do khong phai 1 toan tu hop le ! ");
+	}
+	printf("\n");
+}    
 void vector(){
 	double v[4][3];
 	int size[4]={0,0,0,0};
@@ -257,7 +286,7 @@ int main(){
 		\nMoi ban nhap lua chon (0 - 3) : ");
 		scanf("%d", &lc);
 		switch (lc){
-			case 1 : system("cls"); printf("Tinh nang dang duoc phat trien !\n"); break;
+			case 1 : tinhtoan(); break;
 			case 2 : system("cls");vector();break;
 			case 3 : system("cls");printf("Tinh nang dang duoc phat trien !\n");break;
 			case 0 : system("cls"); printf("Cam on vi da dung app !");break;
