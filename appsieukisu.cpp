@@ -75,9 +75,7 @@ void tinhtoan(){
 	float a,b;
 	char toantu;
 	printf("Chuc nang tinh toan \n");
-	scanf("%f", &a);
-	scanf("%c", &toantu);
-	scanf("%f",&b);
+	scanf("%f %c %f", &a, &toantu,&b);
 	gotoXY(13, 4) ;
 	switch (toantu){
 		case '+' : printf("%g", a+b); break;
@@ -91,6 +89,8 @@ void tinhtoan(){
 		default : gotoXY(0,1);printf("Do khong phai 1 toan tu hop le ! ");
 	}
 	printf("\n");
+	system("pause > nul");
+	system("cls");
 }    
 void vector(){
 	double v[4][3];
