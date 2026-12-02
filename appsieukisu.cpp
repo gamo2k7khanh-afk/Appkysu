@@ -2,15 +2,43 @@
 #include <stdlib.h>
 #include <math.h>
 #include <windows.h>
+//Ham dich chuyen con tro
 void gotoXY(int x , int y ){
 	COORD toado;
 	toado.X = x;
 	toado.Y = y;
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE),toado);
 }
+//Chuc nang tinh toan    
+void tinhtoan(){
+	system("cls");
+	float a,b;
+	char toantu;
+	printf("Chuc nang tinh toan \n");
+	scanf("%f %c %f", &a, &toantu,&b);
+	gotoXY(13, 4) ;
+	switch (toantu){
+		case '+' : printf("%g", a+b); break;
+		case '-' : printf("%g", a-b); break;
+		case '*' : printf("%g", a*b); break;
+		case '/' : printf("%g", a/b); break;
+		case '>' : a>b ? printf("Yes") : printf("No"); break;
+		case '=' : a==b ? printf("Yes") : printf("No"); break;
+		case '<' : a<b ? printf("Yes") : printf("No"); break;
+		case '^' : printf("%g", pow(a,b)); break;
+		default : gotoXY(0,1);printf("Do khong phai 1 toan tu hop le ! ");
+	}
+	printf("\n");
+	system("pause > nul");
+	system("cls");
+}
+//Chuc nang vector
 void nhapvector(double a[], int n){
+	system("cls");
+	printf("Vector : \n");
 	for (int i = 0 ; i< n ; i++){
-		printf("Phan tu [%d]= ", i+1) ;
+		printf("[       ]\n");
+		gotoXY(1,i+1);
 		scanf("%lf",&a[i]);
 	}
 }
@@ -69,29 +97,7 @@ void vectordonvi(double a[], int n){
 double goc(double a[], double b[], int n){
 double cgoc =	tichvohuong(a,b,n)/(dodai(a,n)*dodai(b,n));
 	return acos(cgoc);
-}     
-void tinhtoan(){
-	system("cls");
-	float a,b;
-	char toantu;
-	printf("Chuc nang tinh toan \n");
-	scanf("%f %c %f", &a, &toantu,&b);
-	gotoXY(13, 4) ;
-	switch (toantu){
-		case '+' : printf("%g", a+b); break;
-		case '-' : printf("%g", a-b); break;
-		case '*' : printf("%g", a*b); break;
-		case '/' : printf("%g", a/b); break;
-		case '>' : a>b ? printf("Yes") : printf("No"); break;
-		case '=' : a==b ? printf("Yes") : printf("No"); break;
-		case '<' : a<b ? printf("Yes") : printf("No"); break;
-		case '^' : printf("%g", pow(a,b)); break;
-		default : gotoXY(0,1);printf("Do khong phai 1 toan tu hop le ! ");
-	}
-	printf("\n");
-	system("pause > nul");
-	system("cls");
-}    
+}  
 void vector(){
 	double v[4][3];
 	int size[4]={0,0,0,0};
@@ -274,6 +280,7 @@ void vector(){
 		}
 		}while (lc_v!=0);	
 }
+//Ham giao dien
 int main(){
 	int lc;
 	do{
@@ -288,7 +295,7 @@ int main(){
 		switch (lc){
 			case 1 : tinhtoan(); break;
 			case 2 : system("cls");vector();break;
-			case 3 : system("cls");printf("Tinh nang dang duoc phat trien !\n");break;
+			case 3 : system("cls");printf("Tinh nang dang duoc phat trien !\n");system("pause > nul");system("cls");break;
 			case 0 : system("cls"); printf("Cam on vi da dung app !");break;
 			default : system("cls"); printf("Ban da nhap sai vui long nhap lai (0 - 3)! \n");
 		}
